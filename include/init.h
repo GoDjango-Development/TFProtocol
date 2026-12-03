@@ -12,10 +12,8 @@
 #define HASHLEN 256
 /* Length of port number for network comm. */
 #define PORTLEN 6
-/* Length of server private key. */
-#define PRIVLEN 2048
-/* Length of server public key. */
-#define PUBLEN 1024
+/* Length for server public/private key buffer. */
+#define PRIVPUB_BUF 4096
 /* Default username's length. */
 #define DEFUSRLEN 256
 /* Transparent Proxy none.*/
@@ -39,7 +37,7 @@ struct tfproto {
     /* Number of port for comm. */
     char port[PORTLEN];
     /* Server RSA private key. */
-    char priv[PRIVLEN];
+    char priv[PRIVPUB_BUF];
     /* TFProtocol's default username. */
     char defusr[DEFUSRLEN];
     /* TFProtocol conf path. */
@@ -57,7 +55,7 @@ struct tfproto {
     /* Transfer Load Balancer file. */
     char tlb[PATH_MAX];
     /* Server RSA public key. */
-    char pub[PUBLEN];
+    char pub[PRIVPUB_BUF];
     /* Transparent Proxy type. */
     int trp_tp;
     /* Transparent Proxy. */

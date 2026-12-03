@@ -8,12 +8,12 @@
 #include <inttypes.h>
 
 /* Session key max length in bytes. Must be less than the RSA key length
-    modulus minus used padding. In this case is 2048 / 8 - 42 = 214 bytes. */
-#define KEYMAX 2048 / 8 - 42
+    modulus minus used padding. In this case is 4096 / 8 - 42 = 470 bytes. */
+#define KEYMAX 4096 / 8 - 42
 /* Minimum session key lenght. */
 #define KEYMIN 16
 /* RSA key lenght modulus. */
-#define RSA_KEYLEN 2048 / 8
+#define RSA_KEYLEN 4096 / 8
 /* Block cihper key length. */
 #define BLK_KEYSZ 32
 /* Block cipher initialization vector size. */
