@@ -5,6 +5,7 @@
 #define INIT_H
 
 #include <limits.h>
+#include <inttypes.h>
 
 /* Protocol version length */
 #define PROTOLEN 32
