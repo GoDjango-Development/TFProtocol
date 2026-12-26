@@ -19,7 +19,7 @@ obj = release/obj/main.o release/obj/net.o release/obj/init.o \
 hdr = include/net.h include/init.h include/log.h include/tfproto.h \
 	include/sig.h include/cmd.h include/util.h include/ntfy.h \
 	include/mempool.h include/crypto.h include/xs1/xs1.h \
-	include/xs1/xs1_utils.h include/xmods.h include/xs_ime/xs_ime.h \
+	include/xs1/xs1utils.h include/xmods.h include/xs_ime/xs_ime.h \
 	include/xs_ime/xs_imeopc1.h include/udp_keep.h \
 	include/xs_ntmex/xs_ntmex.h include/xs_sqlite/xs_sqlite.h \
 	include/xs_ace/xs_ace.h include/xs_mysql/xs_mysql.h \
@@ -31,7 +31,8 @@ release_bin = release/tfd
 release_defargs = ./conf_test
 CCX = gcc -o
 CC = gcc -c
-release_command = $(CCX) $(release_bin) $(obj) $(ldflags) $(libs)
+release_command = $(CCX) $(release_bin) $(obj) $(hdr) $(ldflags) $(libs) \
+	$(cflags)
 
 release: $(obj)
 	$(release_command)
@@ -152,7 +153,7 @@ debug_bin = debug/tfd
 debug_defargs = ./conf_test
 CCGX = gcc -g -DDEBUG -o
 CCG = gcc -g -DDEBUG -c
-debug_command = $(CCGX) $(debug_bin) $(dbg) $(ldflags) $(libs)
+debug_command = $(CCGX) $(debug_bin) $(dbg) $(hdr) $(ldflags) $(libs) $(cflags)
 
 debug: $(dbg)
 	$(debug_command)
