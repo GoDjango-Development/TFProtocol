@@ -1,3 +1,13 @@
+[3.0.1] - 2026-12-03
+
+Added
+
+Changed
+
+Fixed
+	- Add headers to compilation rules
+	- Add header inttypes header to init.h
+
 [3.0.0] - 2026-12-03
 
 Added
