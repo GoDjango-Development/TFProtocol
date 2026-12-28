@@ -1,3 +1,7 @@
+
+.PHONY: release_command release run rebuild debug_command debug run_debug \
+	rebuild_debug prepare help clean
+
 cflags = -D_FILE_OFFSET_BITS=64 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 \
 	-I ./include -I ./include/xs_sqlite -I /usr/include/mysql \
 	-I ./include/xs_mysql -I ./include/xs_postgresql -Wall \
@@ -122,8 +126,6 @@ else
 	$(release_bin) $(release_defargs)
 endif
 
-.PHONY: rebuild
-
 rebuild:
 	$(MAKE) clean
 	$(MAKE) release
@@ -240,13 +242,15 @@ debug/obj/posix_xsily.o: src/posix_xsily.c include/posix_xsily.h
 
 run_debug: debug
 ifneq ("$(wildcard $(debug_bin))","")
-	gdb $(debug_bin)
+	gdb -args $(debug_bin) $(debug_defargs)
 else
 	$(debug_command)
-	gdb $(debug_bin)
+	gdb -args $(debug_bin) $(debug_defargs)
 endif
 
-.PHONY: rebuild_debug
+rebuild_debug:
+	$(MAKE) clean
+	$(MAKE) debug
 
 #Others rules
 
@@ -254,11 +258,12 @@ prepare:
 	mkdir -p debug release debug/obj release/obj
 
 help:
-	echo "usage: \nmake prepare -> Make all preparation before making the
-	release or the debug binary\nmake release -> Make the release binary to be
-	used in production\nmake debug -> Make the debug binary which have verbose
-	output usefull for development environment\nmake clean -> Make the cleanup
-	erasing all binaries"
+	@printf "Usage:\n\n\
+  make prepare  Make all preparation before building release or debug\n\
+                binaries.\n\
+  make release  Build the release binary for production.\n\
+  make debug    Build the debug binary with verbose output for development.\n\
+  make clean    Remove all generated binaries and object files.\n"
 
 clean:
 	rm -R -f $(obj) $(dbg) release/obj/* debug/obj/* release/tfd debug/tfd
