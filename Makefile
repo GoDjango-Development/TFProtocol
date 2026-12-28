@@ -16,17 +16,6 @@ obj = release/obj/main.o release/obj/net.o release/obj/init.o \
 	release/obj/xs_postgresql.o release/obj/xs_gateway.o release/obj/trp.o \
 	release/obj/xs_rpcproxy.o release/obj/core.o release/obj/posix_xsily.o
 
-hdr = include/net.h include/init.h include/log.h include/tfproto.h \
-	include/sig.h include/cmd.h include/util.h include/ntfy.h \
-	include/mempool.h include/crypto.h include/xs1/xs1.h \
-	include/xs1/xs1utils.h include/xmods.h include/xs_ime/xs_ime.h \
-	include/xs_ime/xs_imeopc1.h include/udp_keep.h \
-	include/xs_ntmex/xs_ntmex.h include/xs_sqlite/xs_sqlite.h \
-	include/xs_ace/xs_ace.h include/xs_mysql/xs_mysql.h \
-	include/xs_postgresql/xs_postgresql.h include/xs_gateway/xs_gateway.h \
-	include/trp.h include/xs_rpcproxy/xs_rpcproxy.h include/core.h \
-	include/posix_xsily.h
-
 obj_dir = release/obj
 release_bin = release/tfd
 release_defargs = ./conf_test
@@ -34,7 +23,7 @@ CCX = gcc -o
 CC = gcc -c -MMD -MP
 release_command = $(CCX) $(release_bin) $(obj) $(ldflags) $(libs)
 
-release: $(obj) $(hdr)
+release: $(obj)
 	$(release_command)
 
 -include $(obj_dir)/*.d
@@ -158,7 +147,7 @@ CCGX = gcc -g -DDEBUG -o
 CCG = gcc -g -DDEBUG -c -MMD -MP
 debug_command = $(CCGX) $(debug_bin) $(dbg) $(ldflags) $(libs)
 
-debug: $(dbg) $(hdr)
+debug: $(dbg)
 	$(debug_command)
 
 -include $(dbg_dir)/*.d
