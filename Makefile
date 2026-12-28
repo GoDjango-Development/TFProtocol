@@ -21,6 +21,7 @@ release_bin = release/tfd
 release_defargs = ./conf_test
 CCX = gcc -o
 CC = gcc -c -MMD -MP
+
 release_command = $(CCX) $(release_bin) $(obj) $(ldflags) $(libs)
 
 release: $(obj)
