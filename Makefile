@@ -27,15 +27,17 @@ hdr = include/net.h include/init.h include/log.h include/tfproto.h \
 	include/trp.h include/xs_rpcproxy/xs_rpcproxy.h include/core.h \
 	include/posix_xsily.h
 
+obj_dir = release/obj
 release_bin = release/tfd
 release_defargs = ./conf_test
 CCX = gcc -o
-CC = gcc -c
-release_command = $(CCX) $(release_bin) $(obj) $(hdr) $(ldflags) $(libs) \
-	$(cflags)
+CC = gcc -c -MMD -MP
+release_command = $(CCX) $(release_bin) $(obj) $(ldflags) $(libs)
 
-release: $(obj)
+release: $(obj) $(hdr)
 	$(release_command)
+
+-include $(obj_dir)/*.d
 
 release/obj/main.o: src/main.c
 	$(CC) src/main.c -o release/obj/main.o $(cflags)
@@ -149,14 +151,17 @@ dbg = debug/obj/main.o debug/obj/net.o debug/obj/init.o debug/obj/log.o \
 	debug/obj/trp.o debug/obj/xs_rpcproxy.o debug/obj/core.o \
 	debug/obj/posix_xsily.o
 
+dbg_dir = debug/obj
 debug_bin = debug/tfd
 debug_defargs = ./conf_test
 CCGX = gcc -g -DDEBUG -o
-CCG = gcc -g -DDEBUG -c
-debug_command = $(CCGX) $(debug_bin) $(dbg) $(hdr) $(ldflags) $(libs) $(cflags)
+CCG = gcc -g -DDEBUG -c -MMD -MP
+debug_command = $(CCGX) $(debug_bin) $(dbg) $(ldflags) $(libs)
 
-debug: $(dbg)
+debug: $(dbg) $(hdr)
 	$(debug_command)
+
+-include $(dbg_dir)/*.d
 
 debug/obj/main.o: src/main.c
 	$(CCG) src/main.c -o debug/obj/main.o $(cflags)
