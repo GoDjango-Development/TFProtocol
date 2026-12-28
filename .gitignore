@@ -17,4 +17,6 @@ conf/production/keys.pem
 conf/production/private.pem
 keys.pem
 docker-compose.yml
-.Makefile.swap
+*.swp
+*.swo
+*.swn
