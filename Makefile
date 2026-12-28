@@ -24,7 +24,7 @@ CC = gcc -c -MMD -MP
 
 release_command = $(CCX) $(release_bin) $(obj) $(ldflags) $(libs)
 
-release: $(obj) 
+release: $(obj)
 	$(release_command)
 
 -include $(obj_dir)/*.d
